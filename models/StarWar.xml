@@ -1,4 +1,4 @@
-<sequence values="BRIDTAqYnoOrxHWXjMkKSPeghyJGsc" origin="True" symmetry="(xy)">
+<sequence values="BRIDTAqYnoOrxHWXjMkKSPeghyJGsct" origin="True" symmetry="(xy)">
   <!-- street level: every air cell with something below it is masked, what is left is the bottom layer -->
   <all in="B *" out="I *"/>
   <all in="B" out="D"/>
@@ -12,6 +12,9 @@
     <rule in="BBB/BBB/BBB BBB/BBB/BBB TTT/TTT/TTT" out="TTT/TTT/TTT AqA/qAq/AqA AAA/AAA/AAA" p="0.35" />
   </prl>
   <prl in="q" out="Y" p="0.12" steps="6"/>
+
+  <!-- rooftop turrets -->
+  <one in="***/*B*/*** TTT/TTT/TTT" out="***/*t*/*** ***/***/***" steps="30"/>
 
   <!-- the star splits in two and the halves drift apart -->
   <one in="*R/B*" out="*P/R*" symmetry="()" steps="1"/>
@@ -105,6 +108,8 @@
   </prl>
 
 
+  <all in="o" out="n"/>
+
   <!-- mark the stalks: S and s look like flesh, but losing all of it is fatal -->
   <prl steps="1">
     <rule in="rD" out="SD"/>
@@ -161,8 +166,28 @@
     <rule in="G A" out="G J"/>
     <rule in="M J" out="M j"/>
     <rule in="G j" out="G J"/>
+    <rule in="B t" out="K t"/>
+    <rule in="t*" out="t*"/>
+    <rule in="t**" out="t**"/>
+    <rule in="K" out="I"/>
+    <rule in="IBB" out="BBI" symmetry="(xyz)"/>
+    <rule in="IB" out="BI" symmetry="(xyz)"/>
+    <rule in="IH" out="Bo" symmetry="(xyz)"/>
+    <rule in="Ih" out="Bo" symmetry="(xyz)"/>
+    <rule in="Ix" out="Bo" symmetry="(xyz)"/>
+    <rule in="Ig" out="Bo" symmetry="(xyz)"/>
+    <rule in="Ir" out="Bo" symmetry="(xyz)"/>
+    <rule in="Ie" out="Bo" symmetry="(xyz)"/>
+    <rule in="IS" out="Bo" symmetry="(xyz)"/>
+    <rule in="Is" out="Bo" symmetry="(xyz)"/>
+    <rule in="o" out="B"/>
+    <rule in="t k" out="o k"/>
+    <rule in="t y" out="o y"/>
+    <rule in="Ht" out="xH" symmetry="(xyz)"/>
+    <rule in="ht" out="gh" symmetry="(xyz)"/>
     <field for="H" to="Ty" on="Bg" recompute="True"/>
     <field for="h" to="Tk" on="Bx" recompute="True"/>
+    <field for="I" to="HhxgreSs" on="BK" recompute="True"/>
   </all>
 
   <!-- act 2, go for the throat: every arm turns on the enemy stalk and eats it. Ends when either stalk is gone -->
@@ -209,13 +234,45 @@
     <rule in="G A" out="G J"/>
     <rule in="M J" out="M j"/>
     <rule in="G j" out="G J"/>
+    <rule in="B t" out="K t"/>
+    <rule in="t*" out="t*"/>
+    <rule in="t**" out="t**"/>
+    <rule in="K" out="I"/>
+    <rule in="IBB" out="BBI" symmetry="(xyz)"/>
+    <rule in="IB" out="BI" symmetry="(xyz)"/>
+    <rule in="IH" out="Bo" symmetry="(xyz)"/>
+    <rule in="Ih" out="Bo" symmetry="(xyz)"/>
+    <rule in="Ix" out="Bo" symmetry="(xyz)"/>
+    <rule in="Ig" out="Bo" symmetry="(xyz)"/>
+    <rule in="Ir" out="Bo" symmetry="(xyz)"/>
+    <rule in="Ie" out="Bo" symmetry="(xyz)"/>
+    <rule in="IS" out="Bo" symmetry="(xyz)"/>
+    <rule in="Is" out="Bo" symmetry="(xyz)"/>
+    <rule in="o" out="B"/>
+    <rule in="t k" out="o k"/>
+    <rule in="t y" out="o y"/>
+    <rule in="Ht" out="xH" symmetry="(xyz)"/>
+    <rule in="ht" out="gh" symmetry="(xyz)"/>
     <field for="H" to="s" on="Bgx" recompute="True" essential="True"/>
     <field for="h" to="S" on="Bxg" recompute="True" essential="True"/>
+    <field for="I" to="HhxgreSs" on="BK" recompute="True"/>
+  </all>
+
+  <all>
+    <rule in="I" out="B"/>
+    <rule in="K" out="B"/>
+    <rule in="o" out="B"/>
   </all>
 
   <!-- act 3, collapse: a surviving stalk heals and claims its head as S, so any flesh still r or e has nothing under it
        (diagonals reach the pockets sealed behind the eye) -->
-  <all>
+  <prl steps="3">
+    <rule in="rBr" out="rrr" symmetry="(xyz)"/>
+    <rule in="rgr" out="rrr" symmetry="(xyz)"/>
+    <rule in="eBe" out="eee" symmetry="(xyz)"/>
+    <rule in="exe" out="eee" symmetry="(xyz)"/>
+  </prl>
+  <all steps="24">
     <rule in="B S" out="S S"/>
     <rule in="B s" out="s s"/>
     <rule in="S B" out="S S"/>
@@ -260,11 +317,15 @@
     <rule in="r x" out="B r"/>
     <rule in="r g" out="B r"/>
     <rule in="r H" out="B r"/>
+    <rule in="r t" out="B r"/>
     <rule in="r h" out="B r"/>
     <rule in="r o" out="B r"/>
     <rule in="x" out="o" p="0.12"/>
     <rule in="H" out="o" p="0.12"/>
     <rule in="o" out="B" p="0.3"/>
+    <rule in="k" out="T" p="0.08"/>
+    <rule in="j" out="A" p="0.08"/>
+    <rule in="M" out="q" p="0.08"/>
     <field for="r" to="r" on="r" essential="True"/>
   </prl>
   <prl steps="55">
@@ -272,11 +333,15 @@
     <rule in="e g" out="B e"/>
     <rule in="e x" out="B e"/>
     <rule in="e h" out="B e"/>
+    <rule in="e t" out="B e"/>
     <rule in="e H" out="B e"/>
     <rule in="e o" out="B e"/>
     <rule in="g" out="o" p="0.12"/>
     <rule in="h" out="o" p="0.12"/>
     <rule in="o" out="B" p="0.3"/>
+    <rule in="y" out="T" p="0.08"/>
+    <rule in="J" out="A" p="0.08"/>
+    <rule in="G" out="q" p="0.08"/>
     <field for="e" to="e" on="e" essential="True"/>
   </prl>
   <prl in="o" out="B"/>
@@ -284,10 +349,33 @@
     <rule in="r" out="n" p="0.3"/>
     <rule in="e" out="n" p="0.3"/>
   </prl>
+  <prl>
+    <rule in="r" out="n"/>
+    <rule in="e" out="n"/>
+  </prl>
 
-  <!-- the winner grows fresh arms and takes the city -->
-  <one in="S B B" out="S x H" steps="14"/>
-  <one in="s B B" out="s g h" steps="14"/>
+
+  <!-- act 4, counterattack: freed districts rearm and every gun aims at the survivor's stalk,
+       while the survivor grows fresh arms and tries to take the city -->
+  <all>
+    <rule in="S" out="r"/>
+    <rule in="s" out="e"/>
+  </all>
+  <prl steps="1">
+    <rule in="rD" out="SD"/>
+    <rule in="eD" out="sD"/>
+    <rule in="rn" out="Sn"/>
+    <rule in="en" out="sn"/>
+  </prl>
+  <prl steps="19">
+    <rule in="rS" out="SS"/>
+    <rule in="es" out="ss"/>
+    <rule in="r S" out="S S"/>
+    <rule in="e s" out="s s"/>
+  </prl>
+  <one in="***/*B*/*** TTT/TTT/TTT" out="***/*t*/*** ***/***/***" steps="3"/>
+  <one in="r B B" out="r x H" steps="14"/>
+  <one in="e B B" out="e g h" steps="14"/>
   <all steps="150">
     <rule in="HBB" out="xxH" symmetry="(xyz)"/>
     <rule in="hBB" out="ggh" symmetry="(xyz)"/>
@@ -329,9 +417,142 @@
     <rule in="G A" out="G J"/>
     <rule in="M J" out="M j"/>
     <rule in="G j" out="G J"/>
+    <rule in="B t" out="K t"/>
+    <rule in="K" out="I"/>
+    <rule in="IBB" out="BBI" symmetry="(xyz)"/>
+    <rule in="IB" out="BI" symmetry="(xyz)"/>
+    <rule in="IH" out="Bo" symmetry="(xyz)"/>
+    <rule in="Ih" out="Bo" symmetry="(xyz)"/>
+    <rule in="Ix" out="Bo" symmetry="(xyz)"/>
+    <rule in="Ig" out="Bo" symmetry="(xyz)"/>
+    <rule in="Ir" out="Bo" symmetry="(xyz)"/>
+    <rule in="Ie" out="Bo" symmetry="(xyz)"/>
+    <rule in="IS" out="Bo" symmetry="(xyz)"/>
+    <rule in="Is" out="Bo" symmetry="(xyz)"/>
+    <rule in="o" out="B"/>
+    <rule in="t k" out="o k"/>
+    <rule in="t y" out="o y"/>
+    <rule in="Ht" out="xH" symmetry="(xyz)"/>
+    <rule in="ht" out="gh" symmetry="(xyz)"/>
     <field for="H" to="Ty" on="Bgx" recompute="True"/>
     <field for="h" to="Tk" on="Bxg" recompute="True"/>
+    <field for="I" to="Ss" on="BKxgHh" recompute="True" essential="True"/>
   </all>
+  <all>
+    <rule in="I" out="B"/>
+    <rule in="o" out="B"/>
+  </all>
+
+  <!-- if the stalk was shot through, the survivor comes down as well -->
+  <prl steps="3">
+    <rule in="rBr" out="rrr" symmetry="(xyz)"/>
+    <rule in="rgr" out="rrr" symmetry="(xyz)"/>
+    <rule in="eBe" out="eee" symmetry="(xyz)"/>
+    <rule in="exe" out="eee" symmetry="(xyz)"/>
+  </prl>
+  <all steps="24">
+    <rule in="B S" out="S S"/>
+    <rule in="B s" out="s s"/>
+    <rule in="S B" out="S S"/>
+    <rule in="s B" out="s s"/>
+    <rule in="x S" out="S S"/>
+    <rule in="g s" out="s s"/>
+    <rule in="S x" out="S S"/>
+    <rule in="s g" out="s s"/>
+    <rule in="g S" out="S S"/>
+    <rule in="x s" out="s s"/>
+    <rule in="S g" out="S S"/>
+    <rule in="s x" out="s s"/>
+    <rule in="h S" out="S S"/>
+    <rule in="H s" out="s s"/>
+    <rule in="S h" out="S S"/>
+    <rule in="s H" out="s s"/>
+    <rule in="H S" out="S S"/>
+    <rule in="h s" out="s s"/>
+    <rule in="S H" out="S S"/>
+    <rule in="s h" out="s s"/>
+  </all>
+  <prl>
+    <rule in="Sr" out="SS" symmetry="(xyz)"/>
+    <rule in="se" out="ss" symmetry="(xyz)"/>
+    <rule in="S*/*r" out="S*/*S" symmetry="(xyz)"/>
+    <rule in="s*/*e" out="s*/*s" symmetry="(xyz)"/>
+  </prl>
+  <!-- the loser's eye closes -->
+  <prl>
+    <rule in="rW" out="rr" symmetry="(xyz)"/>
+    <rule in="eW" out="ee" symmetry="(xyz)"/>
+    <rule in="rX" out="rr" symmetry="(xyz)"/>
+    <rule in="eX" out="ee" symmetry="(xyz)"/>
+    <rule in="rO" out="rr" symmetry="(xyz)"/>
+    <rule in="eG" out="ee" symmetry="(xyz)"/>
+    <rule in="rR" out="rr" symmetry="(xyz)"/>
+    <rule in="eP" out="ee" symmetry="(xyz)"/>
+  </prl>
+  <!-- it falls, crushing arms, while its own arms burn; the essential field skips this for a monster that still stands -->
+  <prl steps="55">
+    <rule in="r B" out="B r"/>
+    <rule in="r x" out="B r"/>
+    <rule in="r g" out="B r"/>
+    <rule in="r H" out="B r"/>
+    <rule in="r t" out="B r"/>
+    <rule in="r h" out="B r"/>
+    <rule in="r o" out="B r"/>
+    <rule in="x" out="o" p="0.12"/>
+    <rule in="H" out="o" p="0.12"/>
+    <rule in="o" out="B" p="0.3"/>
+    <rule in="k" out="T" p="0.08"/>
+    <rule in="j" out="A" p="0.08"/>
+    <rule in="M" out="q" p="0.08"/>
+    <field for="r" to="r" on="r" essential="True"/>
+  </prl>
+  <prl steps="55">
+    <rule in="e B" out="B e"/>
+    <rule in="e g" out="B e"/>
+    <rule in="e x" out="B e"/>
+    <rule in="e h" out="B e"/>
+    <rule in="e t" out="B e"/>
+    <rule in="e H" out="B e"/>
+    <rule in="e o" out="B e"/>
+    <rule in="g" out="o" p="0.12"/>
+    <rule in="h" out="o" p="0.12"/>
+    <rule in="o" out="B" p="0.3"/>
+    <rule in="y" out="T" p="0.08"/>
+    <rule in="J" out="A" p="0.08"/>
+    <rule in="G" out="q" p="0.08"/>
+    <field for="e" to="e" on="e" essential="True"/>
+  </prl>
+  <prl in="o" out="B"/>
+  <prl steps="6">
+    <rule in="r" out="n" p="0.3"/>
+    <rule in="e" out="n" p="0.3"/>
+  </prl>
+  <prl>
+    <rule in="r" out="n"/>
+    <rule in="e" out="n"/>
+  </prl>
+
+  <!-- if nobody is left standing the city wins: one street cell is flagged I, any living flesh clears the flag,
+       and the essential field runs the celebration only while the flag is up -->
+  <one in="D" out="I" steps="1"/>
+  <prl in="I" out="D"><field for="S" to="S" on="S" essential="True"/></prl>
+  <prl in="I" out="D"><field for="s" to="s" on="s" essential="True"/></prl>
+  <prl steps="90">
+    <rule in="k" out="T" p="0.1"/>
+    <rule in="y" out="T" p="0.1"/>
+    <rule in="j" out="A" p="0.1"/>
+    <rule in="J" out="A" p="0.1"/>
+    <rule in="M" out="Y" p="0.1"/>
+    <rule in="G" out="Y" p="0.1"/>
+    <rule in="q" out="Y" p="0.03"/>
+    <rule in="B t" out="K t" p="0.04"/>
+    <rule in="B t" out="c t" p="0.04"/>
+    <rule in="B K" out="K B" p="0.8"/>
+    <rule in="B c" out="c B" p="0.8"/>
+    <field for="I" to="I" on="I" essential="True"/>
+  </prl>
+  <prl in="t" out="B" steps="1"><field for="I" to="I" on="I" essential="True"/></prl>
+  <prl in="I" out="D"/>
 
   <!-- spores, in the colour of whoever holds the roof -->
   <prl steps="40">
@@ -343,7 +564,8 @@
 </sequence>
 
 <!--
-StarSpawn with two of them. Both sides have the same rules with the colors swapped.
+StarSpawn with two of them, and a city that shoots back. Both sides have the same rules with the colors swapped.
 red:   core R, flesh r, stalk S, arm x, hand H, roof k, wall j, window M, spore K
+city:  roof T, turret t, bullet I (K for the instant it leaves the barrel), fire o
 green: core P, flesh e, stalk s, arm g, hand h, roof y, wall J, window G, spore c
 -->

@@ -26,13 +26,15 @@
     <color symbol="X" value="0a0010" comment="pupil"/>
     <color symbol="S" value="be1250" comment="growing flesh"/>
   </model>
-  <model name="StarWar" length="60" width="60" height="50" iso="True" pixelsize="6">
+  <model name="StarWar" length="60" width="60" height="50" iso="True" pixelsize="6" amount="1">
     <color symbol="D" value="39435a" comment="street"/>
     <color symbol="A" value="8794b0" comment="wall"/>
     <color symbol="T" value="c3cde0" comment="roof"/>
     <color symbol="q" value="2a3350" comment="dark window"/>
     <color symbol="X" value="0a0010" comment="pupil"/>
     <color symbol="S" value="be1250" comment="red stalk"/>
+    <color symbol="t" value="ffffff" comment="turret"/>
+    <color symbol="I" value="fff27a" comment="bullet"/>
     <color symbol="P" value="00c8a0" comment="green core"/>
     <color symbol="e" value="0b8f7a" comment="green flesh"/>
     <color symbol="s" value="0b8f7a" comment="green stalk"/>
