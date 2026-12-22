@@ -26,7 +26,7 @@
     <color symbol="X" value="0a0010" comment="pupil"/>
     <color symbol="S" value="be1250" comment="growing flesh"/>
   </model>
-  <model name="StarWar" length="60" width="60" height="50" iso="True" pixelsize="6" amount="1">
+  <model name="StarWar" length="60" width="60" height="50" iso="True" pixelsize="6">
     <color symbol="D" value="39435a" comment="street"/>
     <color symbol="A" value="8794b0" comment="wall"/>
     <color symbol="T" value="c3cde0" comment="roof"/>

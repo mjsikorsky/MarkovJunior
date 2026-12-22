@@ -7,12 +7,25 @@ using System.Collections.Generic;
 
 class AllNode : RuleNode
 {
+    bool skippedMatches; //matches with null heuristic are dropped from the list but stay in matchMask
+
     override protected bool Load(XElement xelem, bool[] parentSymmetry, Grid grid)
     {
         if (!base.Load(xelem, parentSymmetry, grid)) return false;
         matches = new List<(int, int, int, int)>();
         matchMask = AH.Array2D(rules.Length, grid.state.Length, false);
         return true;
+    }
+
+    override public void Reset()
+    {
+        base.Reset();
+        if (matchCount != 0 || skippedMatches)
+        {
+            matchMask.Set2D(false);
+            matchCount = 0;
+            skippedMatches = false;
+        }
     }
 
     void Fit(int r, int x, int y, int z, bool[] newstate, int MX, int MY)
@@ -75,6 +88,7 @@ class AllNode : RuleNode
                     double u = ip.random.NextDouble();
                     list.Add((m, temperature > 0 ? Math.Pow(u, Math.Exp((h - firstHeuristic) / temperature)) : -h + 0.001 * u));
                 }
+                else skippedMatches = true;
             }
             (int, double)[] ordered = list.OrderBy(pair => -pair.Item2).ToArray();
             for (int k = 0; k < ordered.Length; k++)
