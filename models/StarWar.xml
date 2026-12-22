@@ -124,7 +124,8 @@
     <rule in="e s" out="s s"/>
   </prl>
 
-  <!-- act 1, land grab: arms hunt roofs that are clean or held by the enemy, and bite through enemy arms on the way -->
+  <!-- act 1, land grab: arms hunt roofs that are clean or held by the enemy, bite through enemy arms on the way,
+       and slide along their own arms at full speed so they do not box themselves in -->
   <one in="r B B" out="r x H" steps="14"/>
   <one in="e B B" out="e g h" steps="14"/>
   <all steps="100">
@@ -134,6 +135,14 @@
     <rule in="hB" out="gh" symmetry="(xyz)"/>
     <rule in="Hg" out="xH" symmetry="(xyz)"/>
     <rule in="hx" out="gh" symmetry="(xyz)"/>
+    <rule in="Hxx" out="xxH" symmetry="(xyz)"/>
+    <rule in="hgg" out="ggh" symmetry="(xyz)"/>
+    <rule in="HxB" out="xxH" symmetry="(xyz)"/>
+    <rule in="hgB" out="ggh" symmetry="(xyz)"/>
+    <rule in="HBx" out="xxH" symmetry="(xyz)"/>
+    <rule in="hBg" out="ggh" symmetry="(xyz)"/>
+    <rule in="Hx" out="xH" symmetry="(xyz)"/>
+    <rule in="hg" out="gh" symmetry="(xyz)"/>
     <rule in="HT" out="Hk" symmetry="(xyz)"/>
     <rule in="hT" out="hy" symmetry="(xyz)"/>
     <rule in="Hy" out="Hk" symmetry="(xyz)"/>
@@ -185,8 +194,8 @@
     <rule in="t y" out="o y"/>
     <rule in="Ht" out="xH" symmetry="(xyz)"/>
     <rule in="ht" out="gh" symmetry="(xyz)"/>
-    <field for="H" to="Ty" on="Bg" recompute="True"/>
-    <field for="h" to="Tk" on="Bx" recompute="True"/>
+    <field for="H" to="Ty" on="Bgx" recompute="True"/>
+    <field for="h" to="Tk" on="Bxg" recompute="True"/>
     <field for="I" to="HhxgreSs" on="BK" recompute="True"/>
   </all>
 
