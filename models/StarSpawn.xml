@@ -1,0 +1,83 @@
+<sequence values="BRIDTAqYnoOrxHFWXjMkKS" origin="True" symmetry="(xy)">
+  <!-- street level: every air cell with something below it is masked, what is left is the bottom layer -->
+  <all in="B *" out="I *"/>
+  <all in="B" out="D"/>
+  <all in="I" out="B"/>
+
+  <!-- a sleeping city -->
+  <one in="DDDDDDD/DDDDDDD/DDDDDDD/DDDDDDD/DDDDDDD/DDDDDDD/DDDDDDD" out="*******/*TTTTT*/*TTTTT*/*TTTTT*/*TTTTT*/*TTTTT*/*******" steps="9"/>
+  <one in="DDDDD/DDDDD/DDDDD/DDDDD/DDDDD" out="*****/*TTT*/*TTT*/*TTT*/*****"/>
+  <prl steps="6">
+    <rule in="BBBBB/BBBBB/BBBBB/BBBBB/BBBBB BBBBB/BBBBB/BBBBB/BBBBB/BBBBB TTTTT/TTTTT/TTTTT/TTTTT/TTTTT" out="TTTTT/TTTTT/TTTTT/TTTTT/TTTTT AqAqA/qAAAq/AAAAA/qAAAq/AqAqA AAAAA/AAAAA/AAAAA/AAAAA/AAAAA" p="0.10"/>
+    <rule in="BBB/BBB/BBB BBB/BBB/BBB TTT/TTT/TTT" out="TTT/TTT/TTT AqA/qAq/AqA AAA/AAA/AAA" p="0.35" />
+  </prl>
+  <prl in="q" out="Y" p="0.12" steps="6"/>
+
+  <!-- the star falls -->
+  <one in="R *" out="O R"/>
+  <prl steps="5">
+    <rule in="RD" out="Ro"/>
+    <rule in="oD" out="oo" p="0.5"/>
+    <rule in="oA" out="oo" p="0.5"/>
+    <rule in="oT" out="oB" p="0.5"/>
+    <rule in="oq" out="oo" p="0.5"/>
+    <rule in="oY" out="oo" p="0.5"/>
+    <rule in="O" out="B" p="0.5"/>
+  </prl>
+  <prl steps="5">
+    <rule in="O" out="B" p="0.6"/>
+    <rule in="o" out="n" p="0.4"/>
+  </prl>
+
+  <!-- it hatches: a stalk climbs above the skyline and swells into a head around the core R -->
+  <one in="* R" out="R r" steps="30"/>
+  <all steps="1">
+    <rule in="rB" out="rr"/>
+    <rule in="ro" out="rr"/>
+    <rule in="rn" out="rr"/>
+  </all>
+  <prl in="RB" out="RS" symmetry="(xyz)"/>
+  <all in="R r" out="R S"/>
+  <prl in="SB" out="SS" symmetry="(xyz)" steps="2"/>
+  <prl in="S*/*B" out="**/*S" symmetry="(xyz)" steps="4"/>
+  <all in="S" out="r"/>
+  <!-- one great eye: a ray S runs from the core to the diagonal facet, then pupil, iris and white spread over it -->
+  <one in="**/*r R*/**" out="**/*S **/**" steps="1" symmetry="()"/>
+  <one in="**/*r S*/**" out="**/*S r*/**" symmetry="()"/>
+  <one in="S*/*r" out="r*/*X" symmetry="()"/>
+  <prl in="X*/*r" out="**/*X" symmetry="(xyz)" steps="1"/>
+  <prl in="X*/*r" out="**/*O" symmetry="(xyz)" steps="1"/>
+  <prl in="O*/*r" out="**/*W" symmetry="(xyz)" steps="1"/>
+  <prl in="W*/*r" out="**/*W" symmetry="(xyz)" steps="1"/>
+
+  <!-- arms drop from the chin and hunt the nearest clean rooftop; rot runs down whatever they touch -->
+  <one in="r B B" out="r x H" steps="14"/>
+  <all steps="260">
+    <rule in="HBB" out="xxH" symmetry="(xyz)"/>
+    <rule in="HB" out="xH" symmetry="(xyz)"/>
+    <rule in="HT" out="Hk" symmetry="(xyz)"/>
+    <rule in="kT" out="kk"/>
+    <rule in="k A" out="k j"/>
+    <rule in="k q" out="k M"/>
+    <rule in="k Y" out="k M"/>
+    <rule in="j A" out="j j"/>
+    <rule in="j q" out="j M"/>
+    <rule in="j Y" out="j M"/>
+    <rule in="M A" out="M j"/>
+    <field for="H" to="T" on="B" recompute="True" essential="True"/>
+  </all>
+
+  <!-- suckers, then spores -->
+  <prl in="x" out="F" p="0.12" steps="1"/>
+  <prl steps="40">
+    <rule in="B k" out="K k" p="0.004"/>
+    <rule in="B K" out="K B" p="0.8"/>
+  </prl>
+</sequence>
+
+<!--
+A star falls on a sleeping city, hatches, and hunts the rooftops.
+
+The arms follow a distance field to the nearest clean roof, recomputed every step, so they compete for roofs and get in each other's way.
+Meant to be watched from the default isometric camera: the eye is on the facet that faces the viewer.
+-->

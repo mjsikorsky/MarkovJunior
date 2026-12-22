@@ -18,6 +18,14 @@
     <color symbol="s" value="e9e0b2" comment="hills"/>
   </model>
   
+  <model name="StarSpawn" length="44" width="44" height="52" iso="True" pixelsize="6">
+    <color symbol="D" value="39435a" comment="street"/>
+    <color symbol="A" value="8794b0" comment="wall"/>
+    <color symbol="T" value="c3cde0" comment="roof"/>
+    <color symbol="q" value="2a3350" comment="dark window"/>
+    <color symbol="X" value="0a0010" comment="pupil"/>
+    <color symbol="S" value="be1250" comment="growing flesh"/>
+  </model>
   <model name="Backtracker" size="89"/>
   <model name="BacktrackerCycle" size="59"/>
   <model name="Basic" size="60" steps="1000"/>
