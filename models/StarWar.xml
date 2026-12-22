@@ -1,0 +1,167 @@
+<sequence values="BRIDTAqYnoOrxHWXjMkKSPeghyJGsc" origin="True" symmetry="(xy)">
+  <!-- street level: every air cell with something below it is masked, what is left is the bottom layer -->
+  <all in="B *" out="I *"/>
+  <all in="B" out="D"/>
+  <all in="I" out="B"/>
+
+  <!-- a sleeping city -->
+  <one in="DDDDDDD/DDDDDDD/DDDDDDD/DDDDDDD/DDDDDDD/DDDDDDD/DDDDDDD" out="*******/*TTTTT*/*TTTTT*/*TTTTT*/*TTTTT*/*TTTTT*/*******" steps="9"/>
+  <one in="DDDDD/DDDDD/DDDDD/DDDDD/DDDDD" out="*****/*TTT*/*TTT*/*TTT*/*****"/>
+  <prl steps="6">
+    <rule in="BBBBB/BBBBB/BBBBB/BBBBB/BBBBB BBBBB/BBBBB/BBBBB/BBBBB/BBBBB TTTTT/TTTTT/TTTTT/TTTTT/TTTTT" out="TTTTT/TTTTT/TTTTT/TTTTT/TTTTT AqAqA/qAAAq/AAAAA/qAAAq/AqAqA AAAAA/AAAAA/AAAAA/AAAAA/AAAAA" p="0.10"/>
+    <rule in="BBB/BBB/BBB BBB/BBB/BBB TTT/TTT/TTT" out="TTT/TTT/TTT AqA/qAq/AqA AAA/AAA/AAA" p="0.35" />
+  </prl>
+  <prl in="q" out="Y" p="0.12" steps="6"/>
+
+  <!-- the star splits in two and the halves drift apart -->
+  <one in="*R/B*" out="*P/R*" symmetry="()" steps="1"/>
+  <all steps="14" symmetry="()">
+    <rule in="*R/B*" out="*B/R*"/>
+    <rule in="*B/P*" out="*P/B*"/>
+  </all>
+
+  <!-- both halves fall -->
+  <all>
+    <rule in="R *" out="O R"/>
+    <rule in="P *" out="O P"/>
+  </all>
+  <prl steps="5">
+    <rule in="RD" out="Ro"/>
+    <rule in="PD" out="Po"/>
+    <rule in="oD" out="oo" p="0.5"/>
+    <rule in="oA" out="oo" p="0.5"/>
+    <rule in="oT" out="oB" p="0.5"/>
+    <rule in="oq" out="oo" p="0.5"/>
+    <rule in="oY" out="oo" p="0.5"/>
+    <rule in="O" out="B" p="0.5"/>
+  </prl>
+  <prl steps="5">
+    <rule in="O" out="B" p="0.6"/>
+    <rule in="o" out="n" p="0.4"/>
+  </prl>
+
+  <!-- two stalks, two heads -->
+  <all steps="30">
+    <rule in="* R" out="R r"/>
+    <rule in="* P" out="P e"/>
+  </all>
+  <all steps="1">
+    <rule in="rB" out="rr"/>
+    <rule in="eB" out="ee"/>
+    <rule in="ro" out="rr"/>
+    <rule in="eo" out="ee"/>
+    <rule in="rn" out="rr"/>
+    <rule in="en" out="ee"/>
+  </all>
+  <prl symmetry="(xyz)">
+    <rule in="RB" out="RS"/>
+    <rule in="PB" out="Ps"/>
+  </prl>
+  <all>
+    <rule in="R r" out="R S"/>
+    <rule in="P e" out="P s"/>
+  </all>
+  <prl symmetry="(xyz)" steps="2">
+    <rule in="SB" out="SS"/>
+    <rule in="sB" out="ss"/>
+  </prl>
+  <prl symmetry="(xyz)" steps="4">
+    <rule in="S*/*B" out="**/*S"/>
+    <rule in="s*/*B" out="**/*s"/>
+  </prl>
+  <all>
+    <rule in="S" out="r"/>
+    <rule in="s" out="e"/>
+  </all>
+
+  <!-- two eyes -->
+  <all symmetry="()" steps="1">
+    <rule in="**/*r R*/**" out="**/*S **/**"/>
+    <rule in="**/*e P*/**" out="**/*s **/**"/>
+  </all>
+  <all symmetry="()">
+    <rule in="**/*r S*/**" out="**/*S r*/**"/>
+    <rule in="**/*e s*/**" out="**/*s e*/**"/>
+  </all>
+  <all symmetry="()">
+    <rule in="S*/*r" out="r*/*X"/>
+    <rule in="s*/*e" out="e*/*X"/>
+  </all>
+  <prl symmetry="(xyz)" steps="1">
+    <rule in="X*/*r" out="**/*X"/>
+    <rule in="X*/*e" out="**/*X"/>
+  </prl>
+  <prl symmetry="(xyz)" steps="1">
+    <rule in="X*/*r" out="**/*O"/>
+    <rule in="X*/*e" out="**/*G"/>
+  </prl>
+  <prl symmetry="(xyz)" steps="1">
+    <rule in="O*/*r" out="**/*W"/>
+    <rule in="G*/*e" out="**/*W"/>
+  </prl>
+  <prl symmetry="(xyz)" steps="1">
+    <rule in="W*/*r" out="**/*W"/>
+    <rule in="W*/*e" out="**/*W"/>
+  </prl>
+
+  <!-- war: arms hunt roofs that are clean or held by the enemy, and bite through enemy arms on the way.
+       a contested roof flickers cell by cell until one side holds all of it, then the walls follow -->
+  <one in="r B B" out="r x H" steps="14"/>
+  <one in="e B B" out="e g h" steps="14"/>
+  <all steps="200">
+    <rule in="HBB" out="xxH" symmetry="(xyz)"/>
+    <rule in="hBB" out="ggh" symmetry="(xyz)"/>
+    <rule in="HB" out="xH" symmetry="(xyz)"/>
+    <rule in="hB" out="gh" symmetry="(xyz)"/>
+    <rule in="Hg" out="xH" symmetry="(xyz)"/>
+    <rule in="hx" out="gh" symmetry="(xyz)"/>
+    <rule in="HT" out="Hk" symmetry="(xyz)"/>
+    <rule in="hT" out="hy" symmetry="(xyz)"/>
+    <rule in="Hy" out="Hk" symmetry="(xyz)"/>
+    <rule in="hk" out="hy" symmetry="(xyz)"/>
+    <rule in="kT" out="kk"/>
+    <rule in="yT" out="yy"/>
+    <rule in="ky" out="kk"/>
+    <rule in="yk" out="yy"/>
+    <rule in="k A" out="k j"/>
+    <rule in="y A" out="y J"/>
+    <rule in="k q" out="k M"/>
+    <rule in="y q" out="y G"/>
+    <rule in="k Y" out="k M"/>
+    <rule in="y Y" out="y G"/>
+    <rule in="k J" out="k j"/>
+    <rule in="y j" out="y J"/>
+    <rule in="k G" out="k M"/>
+    <rule in="y M" out="y G"/>
+    <rule in="j A" out="j j"/>
+    <rule in="J A" out="J J"/>
+    <rule in="j q" out="j M"/>
+    <rule in="J q" out="J G"/>
+    <rule in="j Y" out="j M"/>
+    <rule in="J Y" out="J G"/>
+    <rule in="j J" out="j j"/>
+    <rule in="J j" out="J J"/>
+    <rule in="j G" out="j M"/>
+    <rule in="J M" out="J G"/>
+    <rule in="M A" out="M j"/>
+    <rule in="G A" out="G J"/>
+    <rule in="M J" out="M j"/>
+    <rule in="G j" out="G J"/>
+    <field for="H" to="Ty" on="Bg" recompute="True"/>
+    <field for="h" to="Tk" on="Bx" recompute="True"/>
+  </all>
+
+  <!-- spores, in the colour of whoever holds the roof -->
+  <prl steps="40">
+    <rule in="B k" out="K k" p="0.004"/>
+    <rule in="B y" out="c y" p="0.004"/>
+    <rule in="B K" out="K B" p="0.8"/>
+    <rule in="B c" out="c B" p="0.8"/>
+  </prl>
+</sequence>
+
+<!--
+StarSpawn with two of them. Both sides have the same rules with the colors swapped.
+red:   core R, flesh r, arm x, hand H, roof k, wall j, window M, spore K
+green: core P, flesh e, arm g, hand h, roof y, wall J, window G, spore c
+-->
