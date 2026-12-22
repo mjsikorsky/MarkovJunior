@@ -116,6 +116,10 @@
     <rule in="eD" out="sD"/>
     <rule in="rn" out="Sn"/>
     <rule in="en" out="sn"/>
+    <rule in="r D" out="S D"/>
+    <rule in="e D" out="s D"/>
+    <rule in="r n" out="S n"/>
+    <rule in="e n" out="s n"/>
   </prl>
   <prl steps="19">
     <rule in="rS" out="SS"/>
@@ -375,6 +379,10 @@
     <rule in="eD" out="sD"/>
     <rule in="rn" out="Sn"/>
     <rule in="en" out="sn"/>
+    <rule in="r D" out="S D"/>
+    <rule in="e D" out="s D"/>
+    <rule in="r n" out="S n"/>
+    <rule in="e n" out="s n"/>
   </prl>
   <prl steps="19">
     <rule in="rS" out="SS"/>
@@ -382,7 +390,7 @@
     <rule in="r S" out="S S"/>
     <rule in="e s" out="s s"/>
   </prl>
-  <one in="***/*B*/*** TTT/TTT/TTT" out="***/*t*/*** ***/***/***" steps="3"/>
+  <one in="***/*B*/*** TTT/TTT/TTT" out="***/*t*/*** ***/***/***" steps="8"/>
   <one in="r B B" out="r x H" steps="14"/>
   <one in="e B B" out="e g h" steps="14"/>
   <all steps="150">
