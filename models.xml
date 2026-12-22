@@ -32,10 +32,10 @@
     <color symbol="T" value="c3cde0" comment="roof"/>
     <color symbol="q" value="2a3350" comment="dark window"/>
     <color symbol="X" value="0a0010" comment="pupil"/>
-    <color symbol="S" value="be1250" comment="red growing"/>
+    <color symbol="S" value="be1250" comment="red stalk"/>
     <color symbol="P" value="00c8a0" comment="green core"/>
     <color symbol="e" value="0b8f7a" comment="green flesh"/>
-    <color symbol="s" value="0b8f7a" comment="green growing"/>
+    <color symbol="s" value="0b8f7a" comment="green stalk"/>
     <color symbol="g" value="3fbf8f" comment="green arm"/>
     <color symbol="h" value="d8ff5a" comment="green hand"/>
     <color symbol="y" value="7fe04a" comment="green roof"/>

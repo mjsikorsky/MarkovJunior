@@ -104,11 +104,25 @@
     <rule in="W*/*e" out="**/*W"/>
   </prl>
 
-  <!-- war: arms hunt roofs that are clean or held by the enemy, and bite through enemy arms on the way.
-       a contested roof flickers cell by cell until one side holds all of it, then the walls follow -->
+
+  <!-- mark the stalks: S and s look like flesh, but losing all of it is fatal -->
+  <prl steps="1">
+    <rule in="rD" out="SD"/>
+    <rule in="eD" out="sD"/>
+    <rule in="rn" out="Sn"/>
+    <rule in="en" out="sn"/>
+  </prl>
+  <prl steps="19">
+    <rule in="rS" out="SS"/>
+    <rule in="es" out="ss"/>
+    <rule in="r S" out="S S"/>
+    <rule in="e s" out="s s"/>
+  </prl>
+
+  <!-- act 1, land grab: arms hunt roofs that are clean or held by the enemy, and bite through enemy arms on the way -->
   <one in="r B B" out="r x H" steps="14"/>
   <one in="e B B" out="e g h" steps="14"/>
-  <all steps="200">
+  <all steps="100">
     <rule in="HBB" out="xxH" symmetry="(xyz)"/>
     <rule in="hBB" out="ggh" symmetry="(xyz)"/>
     <rule in="HB" out="xH" symmetry="(xyz)"/>
@@ -151,6 +165,174 @@
     <field for="h" to="Tk" on="Bx" recompute="True"/>
   </all>
 
+  <!-- act 2, go for the throat: every arm turns on the enemy stalk and eats it. Ends when either stalk is gone -->
+  <all steps="300">
+    <rule in="HBB" out="xxH" symmetry="(xyz)"/>
+    <rule in="hBB" out="ggh" symmetry="(xyz)"/>
+    <rule in="HB" out="xH" symmetry="(xyz)"/>
+    <rule in="hB" out="gh" symmetry="(xyz)"/>
+    <rule in="Hg" out="xH" symmetry="(xyz)"/>
+    <rule in="hx" out="gh" symmetry="(xyz)"/>
+    <rule in="Hs" out="xH" symmetry="(xyz)"/>
+    <rule in="hS" out="gh" symmetry="(xyz)"/>
+    <rule in="Hx" out="xH" symmetry="(xyz)"/>
+    <rule in="hg" out="gh" symmetry="(xyz)"/>
+    <rule in="HT" out="Hk" symmetry="(xyz)"/>
+    <rule in="hT" out="hy" symmetry="(xyz)"/>
+    <rule in="Hy" out="Hk" symmetry="(xyz)"/>
+    <rule in="hk" out="hy" symmetry="(xyz)"/>
+    <rule in="kT" out="kk"/>
+    <rule in="yT" out="yy"/>
+    <rule in="ky" out="kk"/>
+    <rule in="yk" out="yy"/>
+    <rule in="k A" out="k j"/>
+    <rule in="y A" out="y J"/>
+    <rule in="k q" out="k M"/>
+    <rule in="y q" out="y G"/>
+    <rule in="k Y" out="k M"/>
+    <rule in="y Y" out="y G"/>
+    <rule in="k J" out="k j"/>
+    <rule in="y j" out="y J"/>
+    <rule in="k G" out="k M"/>
+    <rule in="y M" out="y G"/>
+    <rule in="j A" out="j j"/>
+    <rule in="J A" out="J J"/>
+    <rule in="j q" out="j M"/>
+    <rule in="J q" out="J G"/>
+    <rule in="j Y" out="j M"/>
+    <rule in="J Y" out="J G"/>
+    <rule in="j J" out="j j"/>
+    <rule in="J j" out="J J"/>
+    <rule in="j G" out="j M"/>
+    <rule in="J M" out="J G"/>
+    <rule in="M A" out="M j"/>
+    <rule in="G A" out="G J"/>
+    <rule in="M J" out="M j"/>
+    <rule in="G j" out="G J"/>
+    <field for="H" to="s" on="Bgx" recompute="True" essential="True"/>
+    <field for="h" to="S" on="Bxg" recompute="True" essential="True"/>
+  </all>
+
+  <!-- act 3, collapse: a surviving stalk heals and claims its head as S, so any flesh still r or e has nothing under it
+       (diagonals reach the pockets sealed behind the eye) -->
+  <all>
+    <rule in="B S" out="S S"/>
+    <rule in="B s" out="s s"/>
+    <rule in="S B" out="S S"/>
+    <rule in="s B" out="s s"/>
+    <rule in="x S" out="S S"/>
+    <rule in="g s" out="s s"/>
+    <rule in="S x" out="S S"/>
+    <rule in="s g" out="s s"/>
+    <rule in="g S" out="S S"/>
+    <rule in="x s" out="s s"/>
+    <rule in="S g" out="S S"/>
+    <rule in="s x" out="s s"/>
+    <rule in="h S" out="S S"/>
+    <rule in="H s" out="s s"/>
+    <rule in="S h" out="S S"/>
+    <rule in="s H" out="s s"/>
+    <rule in="H S" out="S S"/>
+    <rule in="h s" out="s s"/>
+    <rule in="S H" out="S S"/>
+    <rule in="s h" out="s s"/>
+  </all>
+  <prl>
+    <rule in="Sr" out="SS" symmetry="(xyz)"/>
+    <rule in="se" out="ss" symmetry="(xyz)"/>
+    <rule in="S*/*r" out="S*/*S" symmetry="(xyz)"/>
+    <rule in="s*/*e" out="s*/*s" symmetry="(xyz)"/>
+  </prl>
+  <!-- the loser's eye closes -->
+  <prl>
+    <rule in="rW" out="rr" symmetry="(xyz)"/>
+    <rule in="eW" out="ee" symmetry="(xyz)"/>
+    <rule in="rX" out="rr" symmetry="(xyz)"/>
+    <rule in="eX" out="ee" symmetry="(xyz)"/>
+    <rule in="rO" out="rr" symmetry="(xyz)"/>
+    <rule in="eG" out="ee" symmetry="(xyz)"/>
+    <rule in="rR" out="rr" symmetry="(xyz)"/>
+    <rule in="eP" out="ee" symmetry="(xyz)"/>
+  </prl>
+  <!-- it falls, crushing arms, while its own arms burn; the essential field skips this for a monster that still stands -->
+  <prl steps="55">
+    <rule in="r B" out="B r"/>
+    <rule in="r x" out="B r"/>
+    <rule in="r g" out="B r"/>
+    <rule in="r H" out="B r"/>
+    <rule in="r h" out="B r"/>
+    <rule in="r o" out="B r"/>
+    <rule in="x" out="o" p="0.12"/>
+    <rule in="H" out="o" p="0.12"/>
+    <rule in="o" out="B" p="0.3"/>
+    <field for="r" to="r" on="r" essential="True"/>
+  </prl>
+  <prl steps="55">
+    <rule in="e B" out="B e"/>
+    <rule in="e g" out="B e"/>
+    <rule in="e x" out="B e"/>
+    <rule in="e h" out="B e"/>
+    <rule in="e H" out="B e"/>
+    <rule in="e o" out="B e"/>
+    <rule in="g" out="o" p="0.12"/>
+    <rule in="h" out="o" p="0.12"/>
+    <rule in="o" out="B" p="0.3"/>
+    <field for="e" to="e" on="e" essential="True"/>
+  </prl>
+  <prl in="o" out="B"/>
+  <prl steps="6">
+    <rule in="r" out="n" p="0.3"/>
+    <rule in="e" out="n" p="0.3"/>
+  </prl>
+
+  <!-- the winner grows fresh arms and takes the city -->
+  <one in="S B B" out="S x H" steps="14"/>
+  <one in="s B B" out="s g h" steps="14"/>
+  <all steps="150">
+    <rule in="HBB" out="xxH" symmetry="(xyz)"/>
+    <rule in="hBB" out="ggh" symmetry="(xyz)"/>
+    <rule in="HB" out="xH" symmetry="(xyz)"/>
+    <rule in="hB" out="gh" symmetry="(xyz)"/>
+    <rule in="Hg" out="xH" symmetry="(xyz)"/>
+    <rule in="hx" out="gh" symmetry="(xyz)"/>
+    <rule in="Hx" out="xH" symmetry="(xyz)"/>
+    <rule in="hg" out="gh" symmetry="(xyz)"/>
+    <rule in="HT" out="Hk" symmetry="(xyz)"/>
+    <rule in="hT" out="hy" symmetry="(xyz)"/>
+    <rule in="Hy" out="Hk" symmetry="(xyz)"/>
+    <rule in="hk" out="hy" symmetry="(xyz)"/>
+    <rule in="kT" out="kk"/>
+    <rule in="yT" out="yy"/>
+    <rule in="ky" out="kk"/>
+    <rule in="yk" out="yy"/>
+    <rule in="k A" out="k j"/>
+    <rule in="y A" out="y J"/>
+    <rule in="k q" out="k M"/>
+    <rule in="y q" out="y G"/>
+    <rule in="k Y" out="k M"/>
+    <rule in="y Y" out="y G"/>
+    <rule in="k J" out="k j"/>
+    <rule in="y j" out="y J"/>
+    <rule in="k G" out="k M"/>
+    <rule in="y M" out="y G"/>
+    <rule in="j A" out="j j"/>
+    <rule in="J A" out="J J"/>
+    <rule in="j q" out="j M"/>
+    <rule in="J q" out="J G"/>
+    <rule in="j Y" out="j M"/>
+    <rule in="J Y" out="J G"/>
+    <rule in="j J" out="j j"/>
+    <rule in="J j" out="J J"/>
+    <rule in="j G" out="j M"/>
+    <rule in="J M" out="J G"/>
+    <rule in="M A" out="M j"/>
+    <rule in="G A" out="G J"/>
+    <rule in="M J" out="M j"/>
+    <rule in="G j" out="G J"/>
+    <field for="H" to="Ty" on="Bgx" recompute="True"/>
+    <field for="h" to="Tk" on="Bxg" recompute="True"/>
+  </all>
+
   <!-- spores, in the colour of whoever holds the roof -->
   <prl steps="40">
     <rule in="B k" out="K k" p="0.004"/>
@@ -162,6 +344,6 @@
 
 <!--
 StarSpawn with two of them. Both sides have the same rules with the colors swapped.
-red:   core R, flesh r, arm x, hand H, roof k, wall j, window M, spore K
-green: core P, flesh e, arm g, hand h, roof y, wall J, window G, spore c
+red:   core R, flesh r, stalk S, arm x, hand H, roof k, wall j, window M, spore K
+green: core P, flesh e, stalk s, arm g, hand h, roof y, wall J, window G, spore c
 -->
