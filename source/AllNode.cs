@@ -7,8 +7,6 @@ using System.Collections.Generic;
 
 class AllNode : RuleNode
 {
-    bool skippedMatches; //matches with null heuristic are dropped from the list but stay in matchMask
-
     override protected bool Load(XElement xelem, bool[] parentSymmetry, Grid grid)
     {
         if (!base.Load(xelem, parentSymmetry, grid)) return false;
@@ -20,11 +18,10 @@ class AllNode : RuleNode
     override public void Reset()
     {
         base.Reset();
-        if (matchCount != 0 || skippedMatches)
+        if (matchCount != 0)
         {
             matchMask.Set2D(false);
             matchCount = 0;
-            skippedMatches = false;
         }
     }
 
@@ -67,15 +64,21 @@ class AllNode : RuleNode
         if (matchCount == 0) return false;
 
         int MX = grid.MX, MY = grid.MY;
+        int waiting = 0; //matches that are unreachable now, but may become reachable when the fields change
         if (potentials != null)
         {
             double firstHeuristic = 0;
             bool firstHeuristicComputed = false;
 
-            List<(int, double)> list = new();
+            List<((int r, int x, int y, int z) match, double key)> list = new();
             for (int m = 0; m < matchCount; m++)
             {
                 var (r, x, y, z) = matches[m];
+                if (!grid.Matches(rules[r], x, y, z)) //a waiting match may be outdated
+                {
+                    matchMask[r][x + y * MX + z * MX * MY] = false;
+                    continue;
+                }
                 double? heuristic = Field.DeltaPointwise(grid.state, rules[r], x, y, z, fields, potentials, grid.MX, grid.MY);
                 if (heuristic != null)
                 {
@@ -86,14 +89,20 @@ class AllNode : RuleNode
                         firstHeuristicComputed = true;
                     }
                     double u = ip.random.NextDouble();
-                    list.Add((m, temperature > 0 ? Math.Pow(u, Math.Exp((h - firstHeuristic) / temperature)) : -h + 0.001 * u));
+                    list.Add((matches[m], temperature > 0 ? Math.Pow(u, Math.Exp((h - firstHeuristic) / temperature)) : -h + 0.001 * u));
                 }
-                else skippedMatches = true;
+                else matches[waiting++] = (r, x, y, z);
             }
-            (int, double)[] ordered = list.OrderBy(pair => -pair.Item2).ToArray();
+            if (list.Count == 0)
+            {
+                matchCount = waiting;
+                return false;
+            }
+
+            var ordered = list.OrderBy(pair => -pair.key).ToArray();
             for (int k = 0; k < ordered.Length; k++)
             {
-                var (r, x, y, z) = matches[ordered[k].Item1];
+                var (r, x, y, z) = ordered[k].match;
                 matchMask[r][x + y * MX + z * MX * MY] = false;
                 Fit(r, x, y, z, grid.mask, MX, MY);
             }
@@ -116,7 +125,7 @@ class AllNode : RuleNode
             grid.mask[x + y * MX + z * MX * MY] = false;
         }
         counter++;
-        matchCount = 0;
+        matchCount = waiting;
         return true;
     }
 }
